@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Michael's Great Dresser Odyssey</title>
+<style>
+  body { font-family: Georgia, serif; background: #f4f1ea; color: #2b2b2b; margin: 0; padding: 2rem; display: flex; justify-content: center; }
+  .card { max-width: 640px; width: 100%; background: #fff; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+  h1 { font-size: 1.6rem; margin-top: 0; color: #8b1e1e; }
+  .sub { color: #777; font-style: italic; margin-top: -0.5rem; }
+  label { display: block; margin: 1rem 0 0.3rem; font-weight: bold; font-size: 0.95rem; }
+  input, textarea { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 6px; font-size: 1rem; box-sizing: border-box; font-family: inherit; }
+  button { margin-top: 1.5rem; background: #8b1e1e; color: #fff; border: none; padding: 0.8rem 1.5rem; font-size: 1rem; border-radius: 6px; cursor: pointer; }
+  button:hover { background: #6e1515; }
+  #story { display: none; margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed #ccc; line-height: 1.7; font-size: 1.1rem; }
+  .blank { background: #ffe9a8; padding: 0 0.2rem; border-radius: 3px; font-weight: bold; }
+  .tag { display: inline-block; background: #8b1e1e; color: #fff; font-size: 0.75rem; padding: 0.15rem 0.5rem; border-radius: 10px; margin-left: 0.5rem; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Michael's Great Dresser Odyssey <span class="tag">a true story, allegedly</span></h1>
+  <p class="sub">This weekend, Michael moved from San Francisco to LA. Instead of selling his junk on Facebook Marketplace like a normal person, he chose... the road. Fill in the blanks and witness the legend.</p>
+
+  <form id="form">
+    <label>What furniture is he hauling back? (noun)</label>
+    <input name="furniture" placeholder="IKEA dresser" required>
+    <label>What random lamp?</label>
+    <input name="lamp" placeholder="a floor lamp shaped like a flamingo" required>
+    <label>City he drove FROM</label>
+    <input name="fromcity" placeholder="San Francisco" required>
+    <label>City he drove TO</label>
+    <input name="tocity" placeholder="Los Angeles" required>
+    <label>Miles driven (one way)</label>
+    <input name="miles" placeholder="380" required>
+    <label>Hours on the road (one way)</label>
+    <input name="hours" placeholder="6" required>
+    <label>Event or hangout he skipped</label>
+    <input name="event" placeholder="his best friend's birthday dinner" required>
+    <label>Dumb excuse for not selling on Marketplace</label>
+    <input name="excuse" placeholder="the photos would be too emotionally draining" required>
+    <label>What the gas cost compared to the stuff's value</label>
+    <input name="gas" placeholder="four times the resale value" required>
+    <label>A dramatic closing word (noun)</label>
+    <input name="closing" placeholder="dignity" required>
+    <button type="submit">Generate the Odyssey</button>
+  </form>
+
+  <div id="story"></div>
+</div>
+<script>
+document.getElementById('form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(this));
+  const story = `This weekend, Michael looked at his <span class="blank">${v.furniture}</span> and his <span class="blank">${v.lamp}</span> and thought: "These are worth nothing... which is exactly why I must keep them." So instead of listing them on Facebook Marketplace — because, quote, "<span class="blank">${v.excuse}</span>" — he climbed into his car and drove <span class="blank">${v.miles}</span> miles from <span class="blank">${v.fromcity}</span> to <span class="blank">${v.tocity}</span>. That's <span class="blank">${v.hours}</span> hours each way. He skipped <span class="blank">${v.event}</span> to do it. The gas alone cost <span class="blank">${v.gas}</span> of what the furniture is actually worth. And when his friends asked him why, he simply said: "It's about the <span class="blank">${v.closing}</span>." The end. Probably not, though. He still has to drive back.`;
+  const el = document.getElementById('story);
+  el.innerHTML = '<h2>The Odyssey</h2>' + story;
+  el.style.display = 'block';
+  el.scrollIntoView({ behavior: 'smooth' });
+});
+</script>
+</body>
+</html>
